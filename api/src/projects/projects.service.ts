@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { FilterQuery, Model, Types } from 'mongoose';
+import { QueryFilter, Model, Types } from 'mongoose';
 import { AuthUser } from '../common/decorators';
 import { Role } from '../common/role.enum';
 import { CreateProjectDto, UpdateProjectDto } from './project.dto';
@@ -17,7 +17,7 @@ export class ProjectsService {
   ) {}
 
   /** Admins see everything; everyone else sees projects they manage or belong to. */
-  visibleFilter(user: AuthUser): FilterQuery<Project> {
+  visibleFilter(user: AuthUser): QueryFilter<Project> {
     if (user.role === Role.Admin) return {};
     const id = new Types.ObjectId(user.sub);
     return { $or: [{ manager: id }, { members: id }] };

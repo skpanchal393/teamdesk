@@ -13,7 +13,7 @@ jobs:
         working-directory: api
     services:
       mongo:
-        image: mongo:7
+        image: mongo:8
         ports: ['27017:27017']
     steps:
       - uses: actions/checkout@v4

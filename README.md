@@ -6,7 +6,7 @@ and regular users get a read-only view of the projects they belong to.
 
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-7-47A248?logo=mongodb&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-8-47A248?logo=mongodb&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 
 ## Features
@@ -29,7 +29,7 @@ and regular users get a read-only view of the projects they belong to.
 |----------|-------|
 | Frontend | Angular 20 (standalone components, signals, new control flow), Reactive Forms, functional guards and HTTP interceptor, SCSS |
 | Backend  | NestJS 11, Mongoose, Passport JWT, class-validator |
-| Database | MongoDB 7 |
+| Database | MongoDB 8 |
 | Testing  | Jest, Supertest, mongodb-memory-server, Karma/Jasmine |
 | DevOps   | Docker, Docker Compose, GitHub Actions |
 
