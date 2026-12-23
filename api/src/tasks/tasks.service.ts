@@ -21,12 +21,8 @@ export class TasksService {
     private readonly projectsService: ProjectsService,
   ) {}
 
-  async visibleProjectIds(user: AuthUser): Promise<Types.ObjectId[]> {
-    const docs = await this.projects
-      .find(this.projectsService.visibleFilter(user))
-      .select('_id')
-      .lean();
-    return docs.map((d) => d._id);
+  visibleProjectIds(user: AuthUser): Promise<Types.ObjectId[]> {
+    return this.projectsService.visibleIds(user);
   }
 
   async findAll(user: AuthUser, query: TaskQueryDto) {
@@ -40,7 +36,10 @@ export class TasksService {
         query.assignee === 'me' ? user.sub : query.assignee,
       );
 
-    if (query.project && !(await this.canSeeProject(query.project, user))) {
+    if (
+      query.project &&
+      !(await this.projectsService.canSee(query.project, user))
+    ) {
       throw new NotFoundException('Project not found');
     }
     return this.tasks
@@ -93,13 +92,6 @@ export class TasksService {
     if (project) this.projectsService.assertCanManage(project.manager, user);
     await task.deleteOne();
     return { deleted: true };
-  }
-
-  private async canSeeProject(projectId: string, user: AuthUser) {
-    return this.projects.exists({
-      _id: projectId,
-      ...this.projectsService.visibleFilter(user),
-    });
   }
 }
 

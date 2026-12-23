@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
 
 export enum TaskStatus {
   Todo = 'todo',
@@ -22,10 +22,15 @@ export class Task {
   @Prop({ default: '' })
   description: string;
 
-  @Prop({ type: Types.ObjectId, ref: 'Project', required: true, index: true })
+  @Prop({
+    type: SchemaTypes.ObjectId,
+    ref: 'Project',
+    required: true,
+    index: true,
+  })
   project: Types.ObjectId;
 
-  @Prop({ type: Types.ObjectId, ref: 'User', default: null })
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User', default: null })
   assignee: Types.ObjectId | null;
 
   @Prop({
@@ -45,7 +50,7 @@ export class Task {
   @Prop({ type: Date, default: null })
   dueDate: Date | null;
 
-  @Prop({ type: Types.ObjectId, ref: 'User', required: true })
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User', required: true })
   createdBy: Types.ObjectId;
 }
 

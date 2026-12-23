@@ -23,6 +23,22 @@ export class ProjectsService {
     return { $or: [{ manager: id }, { members: id }] };
   }
 
+  /** Ids of every project the user may see. */
+  async visibleIds(user: AuthUser): Promise<Types.ObjectId[]> {
+    const docs = await this.projects
+      .find(this.visibleFilter(user))
+      .select('_id')
+      .lean();
+    return docs.map((d) => d._id);
+  }
+
+  async canSee(projectId: string, user: AuthUser): Promise<boolean> {
+    return !!(await this.projects.exists({
+      _id: projectId,
+      ...this.visibleFilter(user),
+    }));
+  }
+
   findAll(user: AuthUser) {
     return this.projects
       .find(this.visibleFilter(user))
