@@ -83,8 +83,5 @@
     "coverageDirectory": "../coverage",
     "testEnvironment": "node",
     "testTimeout": 120000
-  },
-  "overrides": {
-    "mongodb": "7.10.1"
   }
 }
