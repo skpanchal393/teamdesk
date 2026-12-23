@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { QueryFilter, Model, Types } from 'mongoose';
+import { FilterQuery, Model, Types } from 'mongoose';
 import { AuthUser } from '../common/decorators';
 import { Role } from '../common/role.enum';
 import { Project } from '../projects/project.schema';
@@ -30,7 +30,7 @@ export class TasksService {
   }
 
   async findAll(user: AuthUser, query: TaskQueryDto) {
-    const filter: QueryFilter<Task> = {
+    const filter: FilterQuery<Task> = {
       project: { $in: await this.visibleProjectIds(user) },
     };
     if (query.project) filter.project = new Types.ObjectId(query.project);

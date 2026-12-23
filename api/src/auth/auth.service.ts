@@ -23,7 +23,7 @@ export class AuthService {
     if (!user.active) throw new ForbiddenException('This account is disabled');
 
     const payload: AuthUser = {
-      sub: user.id,
+      sub: user._id.toString(),
       email: user.email,
       name: user.name,
       role: user.role,
