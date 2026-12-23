@@ -52,7 +52,12 @@ export class ProjectsService {
     const project = await this.projects.findById(id);
     if (!project) throw new NotFoundException('Project not found');
     this.assertCanManage(project.manager, user);
-    Object.assign(project, dto);
+    Object.assign(
+      project,
+      Object.fromEntries(
+        Object.entries(dto).filter(([, v]) => v !== undefined),
+      ),
+    );
     return project.save();
   }
 

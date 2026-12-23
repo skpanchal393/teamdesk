@@ -58,7 +58,8 @@ export class TasksService {
     return this.tasks.create({ ...dto, createdBy: user.sub });
   }
 
-  async update(id: string, dto: UpdateTaskDto, user: AuthUser) {
+  async update(id: string, input: UpdateTaskDto, user: AuthUser) {
+    const dto = definedOnly(input);
     const task = await this.tasks.findById(id);
     if (!task) throw new NotFoundException('Task not found');
     const project = await this.projects.findById(task.project);
@@ -71,7 +72,9 @@ export class TasksService {
     if (!isManager) {
       // Agents may only move their own tasks through the workflow.
       const ownTask = task.assignee?.toString() === user.sub;
-      const onlyStatus = Object.keys(dto).every((k) => k === 'status');
+      const changed = Object.keys(dto);
+      const onlyStatus =
+        changed.length > 0 && changed.every((k) => k === 'status');
       if (user.role !== Role.Agent || !ownTask || !onlyStatus) {
         throw new ForbiddenException(
           'You can only update the status of tasks assigned to you',
@@ -98,4 +101,11 @@ export class TasksService {
       ...this.projectsService.visibleFilter(user),
     });
   }
+}
+
+/** Validated DTOs carry every declared field; keep only the ones the client actually sent. */
+function definedOnly<T extends object>(dto: T): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(dto).filter(([, v]) => v !== undefined),
+  ) as Partial<T>;
 }
