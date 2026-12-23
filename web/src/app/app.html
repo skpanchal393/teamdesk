@@ -1,0 +1,17 @@
+@if (auth.user(); as user) {
+  <header class="topbar">
+    <a class="brand" routerLink="/dashboard">TeamDesk</a>
+    <nav>
+      @for (item of visibleNav(); track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active">{{ item.label }}</a>
+      }
+    </nav>
+    <div class="session">
+      <span class="who">{{ user.name }} <span class="badge role-{{ user.role }}">{{ user.role }}</span></span>
+      <button class="btn ghost" (click)="auth.logout()">Sign out</button>
+    </div>
+  </header>
+}
+<main [class.with-topbar]="auth.isLoggedIn()">
+  <router-outlet />
+</main>
