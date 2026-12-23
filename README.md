@@ -4,6 +4,7 @@ A multi-role project and task tracker built with **Angular 20**, **NestJS 11** a
 Admins manage users, managers run projects and assign work, agents move their own tasks across a board,
 and regular users get a read-only view of the projects they belong to.
 
+[![CI](https://github.com/skpanchal393/teamdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/skpanchal393/teamdesk/actions/workflows/ci.yml)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-8-47A248?logo=mongodb&logoColor=white)
